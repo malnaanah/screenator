@@ -2758,6 +2758,9 @@ ellipse_stroke_outside (cairo_t *cr, gdouble cx, gdouble cy,
   cairo_clip (cr);
   cairo_new_path (cr);
   ellipse_build_path (cr, cx, cy, rx, ry);
+  /* The clip discards the inside half of Cairo's centred stroke.  Double
+   * the stroke so the visible outside half matches the selected pen width. */
+  cairo_set_line_width (cr, 2.0 * line_width);
   cairo_stroke (cr);
   cairo_restore (cr);
 }
@@ -2996,6 +2999,8 @@ rounded_rect_stroke_outside (cairo_t *cr, gdouble x0, gdouble y0,
   cairo_clip (cr);
   cairo_new_path (cr);
   rounded_rect_path (cr, x0, y0, x1, y1, radius);
+  /* Only the outside half survives the clip. */
+  cairo_set_line_width (cr, 2.0 * line_width);
   cairo_stroke (cr);
   cairo_restore (cr);
 }
@@ -4931,6 +4936,8 @@ star_stroke_outside (cairo_t *cr, const ScreenatorStar *star,
   cairo_clip (cr);
   cairo_new_path (cr);
   star_build_path (cr, star);
+  /* Only the outside half survives the clip. */
+  cairo_set_line_width (cr, 2.0 * line_width);
   cairo_stroke (cr);
   cairo_restore (cr);
 }
@@ -5099,6 +5106,8 @@ triangle_stroke_outside (cairo_t *cr, const ScreenatorTriangle *triangle,
   cairo_clip (cr);
   cairo_new_path (cr);
   triangle_build_path (cr, triangle);
+  /* Only the outside half survives the clip. */
+  cairo_set_line_width (cr, 2.0 * line_width);
   cairo_stroke (cr);
   cairo_restore (cr);
 }
