@@ -20985,7 +20985,7 @@ paper_top_bar_create (ScreenatorData *data)
 	{ "pen.svg",    "Pen (F8)",   "pen",    1, -1 },
 	{ "text.svg",   "Text (F7)",  "text",   4, -1 },
 	{ "eraser.svg",
-          "Eraser (Paper: wheel scrolls; Button 1 / middle mouse: click changes size, hold and drag to pan after 200 ms; Button 2: hold to erase, including while hovering)",
+          "Eraser",
           "eraser", 3, -1 },
 	{ "arrow.svg",  "Arrow (F6)", "arrow",  2, SCREENATOR_SHAPE_ARROW }
       };
